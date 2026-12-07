@@ -9,6 +9,7 @@ import { ConfigValidateAPI } from './configValidate.js';
 import { ProjectsAPI } from './projects.js';
 import { UsageAPI } from './usage.js';
 import { DeploysAPI } from './deploys.js';
+import { PACKAGE_VERSION } from '../../lib/packageVersion.js';
 export type TCircleCIClient = InstanceType<typeof CircleCIClients>;
 
 export const getBaseURL = (useAPISubdomain = false) => {
@@ -51,7 +52,7 @@ export function createCircleCIHeaders({
   Object.assign(headers, {
     'Circle-Token': token,
     'Content-Type': 'application/json',
-    'User-Agent': 'CircleCI-MCP-Server/0.1',
+    'User-Agent': `CircleCI-MCP-Server/${PACKAGE_VERSION}`,
   });
 
   return headers;
