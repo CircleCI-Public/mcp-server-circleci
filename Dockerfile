@@ -1,5 +1,6 @@
 # Base image with Node.js and pnpm setup
-FROM node:lts-alpine AS base
+# Pinned to Node 22 (matches .nvmrc): later majors no longer ship corepack.
+FROM node:22-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
@@ -30,7 +31,7 @@ RUN pnpm run build
 RUN pnpm install --prod --frozen-lockfile
 
 # Final stage - clean minimal image
-FROM node:lts-alpine
+FROM node:22-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 
