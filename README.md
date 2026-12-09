@@ -1,7 +1,7 @@
 > [!IMPORTANT]
 > **This package is deprecated. Please migrate.**
 >
-> `@circleci/mcp-server-circleci` is no longer receiving feature work. Use CircleCI's **hosted MCP server** or the **CircleCI CLI MCP** instead — see the **[CircleCI MCP overview](https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/)**.
+> `@circleci/mcp-server-circleci` is no longer maintained. Use CircleCI's **hosted MCP server** or the **CircleCI CLI MCP** instead — see the **[CircleCI MCP overview](https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/)**.
 >
 > This repository will be archived. Existing versions remain installable from npm, but running an unmaintained server that holds a CircleCI Personal API Token is not recommended.
 >

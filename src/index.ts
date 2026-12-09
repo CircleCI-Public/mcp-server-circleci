@@ -6,6 +6,7 @@ import { CCI_HANDLERS, CCI_TOOLS } from './circleci-tools.js';
 import {
   printDeprecationNotice,
   withDeprecationNotice,
+  withDeprecationResult,
 } from './lib/deprecation.js';
 import { createUnifiedTransport } from './transports/unified.js';
 import { createStdioTransport } from './transports/stdio.js';
@@ -68,8 +69,11 @@ CCI_TOOLS.forEach((tool) => {
     console.error(`[DEBUG] [Startup] Registering tool: ${tool.name}`);
   }
 
-  // Wrap handler with telemetry instrumentation
-  const wrappedHandler = wrapToolHandler(tool.name, handler as ToolHandler);
+  // Wrap handler with telemetry instrumentation, then append the deprecation
+  // notice to every result (outermost, so telemetry still sees thrown errors)
+  const wrappedHandler = withDeprecationResult(
+    wrapToolHandler(tool.name, handler as ToolHandler),
+  );
 
   // Carry the deprecation notice in the description so it reaches the model's
   // context and gets relayed to the user in conversation.

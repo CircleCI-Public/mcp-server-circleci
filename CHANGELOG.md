@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.21.0] - 2026-12-07
+
+### Deprecated
+
+- Every tool result now ends with a deprecation notice, as a separate text block after the tool's own output. The notice in tool descriptions (0.20.0) is easy for the model to pass over, since it sits among every other tool definition; a notice in the result reaches the model each time the server is used. It is worded as information rather than an instruction and asks the model not to repeat it within a conversation. Errors thrown by a tool, such as CircleCI API errors, also carry the notice.
+- The deprecation notices now say the server is no longer maintained.
+
+### Changed
+
+- The `User-Agent` sent to the CircleCI API now carries the package version (`CircleCI-MCP-Server/0.21.0`) instead of the fixed `CircleCI-MCP-Server/0.1`, so API traffic can be broken down by version.
+
+Nothing in this release changes tool behaviour, arguments, or the tool's own output; the notice is an extra content block after it.
+
 ## [0.20.0] - 2026-08-06
 
 ### Deprecated
